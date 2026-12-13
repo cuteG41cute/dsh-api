@@ -72,6 +72,8 @@ curl http://127.0.0.1:3080/api/v1/health -H "X-API-Key: 你的密钥"
 
 ## 版本
 
+v1.1.3 — 修正版本显示：core.js 的 API_VERSION 常量此前滞留在 1.1.1（v1.1.2 只升了 package.json），GET /api/v1/health 返回的 version 与真实版本不符；现与 package.json 同步为 1.1.3。
+
 v1.1.2 — 补齐 turn/end 的 forked 分支（0.3.0 新增的结束原因）：任务中途会话被
 fork 时不再误报 failed/UNKNOWN_TURN_END，按外部取消处理（status=canceled，
 turnEnd 仍携带原始 forked 供细查）。

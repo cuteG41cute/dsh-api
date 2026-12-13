@@ -29,7 +29,7 @@
 
 'use strict'
 
-const API_VERSION = '1.1.1'
+const API_VERSION = '1.1.3'
 
 // ---------------------------------------------------------------------------
 // Model-selection install — adapted to dsh 0.3.0:
