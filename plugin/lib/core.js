@@ -321,6 +321,9 @@ async function runTask(ctx, state, task) {
     } else if (turnKind === 'aborted') {
       // 非本 API 发起的取消（用户/父级/hook）——语义上是 canceled 而非 failed。
       status = 'canceled'
+    } else if (turnKind === 'forked') {
+      // 0.3.0 新增：任务中途会话被 fork（工作被分叉出去）——等同外部取消而非失败。
+      status = 'canceled'
     } else if (turnKind === 'blocked') {
       status = 'failed'
       error = { code: 'BLOCKED', message: 'the turn ended blocked (a policy stopped the turn)' }

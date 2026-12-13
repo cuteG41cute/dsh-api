@@ -72,6 +72,10 @@ curl http://127.0.0.1:3080/api/v1/health -H "X-API-Key: 你的密钥"
 
 ## 版本
 
+v1.1.2 — 补齐 turn/end 的 forked 分支（0.3.0 新增的结束原因）：任务中途会话被
+fork 时不再误报 failed/UNKNOWN_TURN_END，按外部取消处理（status=canceled，
+turnEnd 仍携带原始 forked 供细查）。
+
 v1.1.1 — 适配 dsh 0.3.0：移除 agent/request 瀑布监听器。0.3.0 的 agent-loop
 会对瀑布返回值做事后校验（provider/model/reasoningEffort 必须与步骤准备时固定的
 selection 一致，否则抛 "use agent.model.select() before step preparation"），而该
