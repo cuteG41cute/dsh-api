@@ -72,6 +72,18 @@ curl http://127.0.0.1:3080/api/v1/health -H "X-API-Key: 你的密钥"
 
 ## 版本
 
+v1.1.1 — 适配 dsh 0.3.0：移除 agent/request 瀑布监听器。0.3.0 的 agent-loop
+会对瀑布返回值做事后校验（provider/model/reasoningEffort 必须与步骤准备时固定的
+selection 一致，否则抛 "use agent.model.select() before step preparation"），而该
+监听器永远返回任务开始时的全局默认选择——任何带显式 provider/model/reasoningEffort
+覆盖的任务在 step 1 即失败。创建时的 agentOptions 经 AgentModel 的 options
+回退承载选择，任务级覆盖天然生效，监听器既冗余又有害。保留并适配另外两段：
+system-prompt/assemble 改读组装上下文自带的 modelSelection（0.3.0，含任务级
+覆盖；旧版本回退全局默认）继续提供人设的 provider/model 变量；
+agent/pre-step 换模提示改用 payload 自带的 modelSelection 与注册过的
+model-selection source kind。0.2.x 行为说明：effort 覆盖此前经该监听器生效，
+移除后在 0.2.x 上退化为适配器默认（0.3.0 经 AgentOptions 正常生效）。
+
 v1.1.0 — 修复审计发现的行为问题：
 
 - **任务状态语义**：`turn/end` 的 6 种权威结束原因不再全部映射为 `completed`。
