@@ -637,9 +637,13 @@ function mountApi(ctx, cfg) {
     return sendJson(res, 404, apiError('not_found', 'no such route'))
   }
 
+  // dsh 0.2.2-rc.2 起（含 0.3.0）webserver 对未声明 auth 的路由默认 required
+  // （host 层 Peer 鉴权），纯 HTTP 调用在到达插件前就被 401 拦截。本插件自带
+  // apiKey 鉴权，路由声明 anonymous 放行到插件层；旧版本 webserver 忽略该字段。
   ctx.effect(() => webServer.register({
     kind: 'exact',
     path: prefix + '/health',
+    auth: 'anonymous',
     handler: (req, res) => {
       if (req.method === 'OPTIONS') return sendNoContent(res)
       if (!authorized(req, cfg.apiKey)) return sendJson(res, 401, apiError('unauthorized', 'missing or invalid API key'))
@@ -648,7 +652,7 @@ function mountApi(ctx, cfg) {
     },
   }))
 
-  ctx.effect(() => webServer.register({ kind: 'prefix', path: tasksPath, handler: handleTasks }))
+  ctx.effect(() => webServer.register({ kind: 'prefix', path: tasksPath, auth: 'anonymous', handler: handleTasks }))
 
   console.log('dsh-api: routes mounted at http://127.0.0.1:' + (webServer.port || 3080) + prefix +
     ' (auth: ' + (cfg.apiKey ? 'api-key required' : 'DISABLED') + ')')

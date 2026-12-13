@@ -84,6 +84,12 @@ agent/pre-step 换模提示改用 payload 自带的 modelSelection 与注册过�
 model-selection source kind。0.2.x 行为说明：effort 覆盖此前经该监听器生效，
 移除后在 0.2.x 上退化为适配器默认（0.3.0 经 AgentOptions 正常生效）。
 
+另外：0.2.2-rc.2 起 webserver 对未声明 auth 的路由默认 required（host 层 Peer
+鉴权），纯 HTTP 调用在到达插件前即被 401 拦截——本插件的全部路由现在显式声明
+auth: 'anonymous'（插件自身仍有 apiKey 鉴权；旧版本 webserver 忽略该字段）。
+来源检查（trustedHosts）仍适用于匿名路由：回环访问不受影响，局域网调用需按部署
+的 trusted-hosts 配置放行。
+
 v1.1.0 — 修复审计发现的行为问题：
 
 - **任务状态语义**：`turn/end` 的 6 种权威结束原因不再全部映射为 `completed`。
